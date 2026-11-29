@@ -1,0 +1,31 @@
+# User
+local function ping(id)
+    if not id then
+        printError("Failed to initialize variables. Arguments are not provided")
+        return
+    end
+
+    if type(id) ~= "number" then
+        printError("Failed to initialize variables. Wrong type of argument: " .. type(id))
+        return
+    end
+
+    rednet.send(id, {"ping"})
+    local output = handylib.peripherals.validate_message(id)
+
+    if output and type(output) == "table" then
+        return output[1], output[2] -- returns file_tree and server command keys
+    end
+    return nil
+end
+
+# Server
+local function ping(_)
+    local command_keys = {}
+
+    for name, _ in pairs(server_commands) do
+        table.insert(command_keys, name)
+    end
+
+    return {handylib.paths.build_fs_tree(""), command_keys}
+end
