@@ -23,6 +23,8 @@ On the first launch it will ask you to enter id of computers (user id for server
 ## Program Specifics
 By the moment user's computer is turned on server should already be running
 
+Any other(not precoded) command or program will still run but it most likely not to return output back to user if it has one  
+
 This program has two libraries: handylib (needed for both user and server) and autocomplete (needed only for user).
 Handylib contain useful functions I used to create this program. Autocomplete works like terminal.
 [!WARNING]
